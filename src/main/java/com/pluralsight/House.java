@@ -9,7 +9,8 @@ public class House extends Asset {
     private int squareFoot;
     private int lotSize;
 
-    public House(String description, String dateAcquired,
+    public House(String description,
+                 String dateAcquired,
                  BigDecimal originalCost,
                  String address,
                  int condition,
@@ -48,10 +49,9 @@ public class House extends Asset {
                 break;
         }
 
-        double value =
+        return BigDecimal.valueOf(
                 (squareFoot * pricePerFoot) +
-                        (lotSize * 0.25);
-
-        return BigDecimal.valueOf(value);
+                        (lotSize * 0.25)
+        );
     }
 }

@@ -35,29 +35,23 @@ public class Vehicle extends Asset {
     public BigDecimal getValue() {
 
         double value = getOriginalCost().doubleValue();
-
         int age = Year.now().getValue() - year;
 
         if (age <= 3) {
             value *= (1 - (0.03 * age));
-        }
-        else if (age <= 6) {
+        } else if (age <= 6) {
             value *= (1 - (0.06 * age));
-        }
-        else if (age <= 10) {
+        } else if (age <= 10) {
             value *= (1 - (0.08 * age));
-        }
-        else {
+        } else {
             value = 1000;
         }
 
         if (odometer > 100000) {
-
             String lower = makeModel.toLowerCase();
 
             if (!lower.contains("honda") &&
                     !lower.contains("toyota")) {
-
                 value *= 0.75;
             }
         }
